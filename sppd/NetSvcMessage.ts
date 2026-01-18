@@ -74,12 +74,12 @@ export class NetDisconnect extends NetSvcMessage {
 export class NetFile extends NetSvcMessage {
   public transferID: number;
   public fileName: string;
-  public fileRequested: boolean;
+  public flags: number;
   constructor (demo: Demo) {
     super();
     this.transferID = demo.buf.nextInt(32);
     this.fileName = demo.buf.nextNullTerminatedString();
-    this.fileRequested = !!demo.buf.nextBit();
+    this.flags = demo.buf.nextInt(2);
   }
 }
 
