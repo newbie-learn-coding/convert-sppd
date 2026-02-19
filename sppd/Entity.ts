@@ -209,7 +209,7 @@ export class EntityProperty {
     );
   }
 
-  static decodeString (demo: Demo, baseProperty: DataTableProperty): string {
+  static decodeString (demo: Demo, _baseProperty: DataTableProperty): string {
     const length = demo.buf.nextInt(9);
     return demo.buf.nextString(length * 8);
   }

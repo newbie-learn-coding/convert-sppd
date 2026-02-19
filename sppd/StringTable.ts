@@ -81,7 +81,7 @@ export class PlayerInfo extends StringTableEntry {
   public isHLTV: boolean;
   public customFilesCRC: number[];
   public filesDownloaded: number;
-  constructor (tableName: string, entryName: string, demo: Demo, compression?: number | null) {
+  constructor (tableName: string, entryName: string, demo: Demo, _compression?: number | null) {
     super(tableName, entryName);
     const steamIDBuffer = demo.buf.nextBytes(64).buffer;
     this.steamID = new DataView(steamIDBuffer).getBigUint64(0);
@@ -108,7 +108,7 @@ export class PlayerInfo extends StringTableEntry {
  */
 export class QueryPort extends StringTableEntry {
   public port: number;
-  constructor (tableName: string, entryName: string, demo: Demo, compression?: number | null) {
+  constructor (tableName: string, entryName: string, demo: Demo, _compression?: number | null) {
     super(tableName, entryName);
     this.port = demo.buf.nextInt(32);
   }
@@ -126,7 +126,7 @@ export class QueryPort extends StringTableEntry {
 export class InstanceBaseline extends StringTableEntry {
   public serverClass?: ServerClass;
   public entityProperties?: EntityProperty[];
-  constructor (tableName: string, entryName: string, demo: Demo, compression?: number | null) {
+  constructor (tableName: string, entryName: string, demo: Demo, _compression?: number | null) {
     super(tableName, entryName);
 
     if (demo.parserClasses === null) {
@@ -157,7 +157,7 @@ export class InstanceBaseline extends StringTableEntry {
  */
 export class StringEntryData extends StringTableEntry {
   public string: string;
-  constructor (tableName: string, entryName: string, demo: Demo, compression?: number | null) {
+  constructor (tableName: string, entryName: string, demo: Demo, _compression?: number | null) {
     super(tableName, entryName);
     this.string = demo.buf.nextNullTerminatedString();
   }
@@ -170,7 +170,7 @@ export class StringEntryData extends StringTableEntry {
  */
 export class LightStyle extends StringTableEntry {
   public pattern: string;
-  constructor (tableName: string, entryName: string, demo: Demo, compression?: number | null) {
+  constructor (tableName: string, entryName: string, demo: Demo, _compression?: number | null) {
     super(tableName, entryName);
     this.pattern = demo.buf.nextNullTerminatedString();
   }
@@ -188,7 +188,7 @@ export class LightStyle extends StringTableEntry {
  */
 export class PrecacheData extends StringTableEntry {
   public flags: number;
-  constructor (tableName: string, entryName: string, demo: Demo, compression?: number | null) {
+  constructor (tableName: string, entryName: string, demo: Demo, _compression?: number | null) {
     super(tableName, entryName);
     this.flags = demo.buf.nextInt(2);
   }

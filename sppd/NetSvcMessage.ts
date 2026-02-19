@@ -706,7 +706,7 @@ export class SvcGameEventList extends NetSvcMessage {
   constructor (demo: Demo) {
     super();
     const eventCount = demo.buf.nextInt(9);
-    const length = demo.buf.nextInt(20);
+    demo.buf.nextInt(20); // length (skip)
 
     for (let i = 0; i < eventCount; i ++) {
       const id = demo.buf.nextInt(9);

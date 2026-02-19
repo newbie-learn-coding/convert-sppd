@@ -96,7 +96,6 @@ export class DemoBuffer {
    */
   getNullTerminatedString (from: number): string {
     let string = "";
-    let i = 0;
     for (let i = 0; i < this.bytes.length * 8; i += 8) {
       const byte = this.getByte(from + i);
       if (byte === 0) return string;
